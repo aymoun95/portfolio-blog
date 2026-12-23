@@ -5,6 +5,7 @@
   "image": "/images/work/pflegia.png",
   "liveUrl": "https://pflegia.de",
   "featured": false,
+  "order": 2,
   "technologies": [
     "next.js",
     "nestjs",

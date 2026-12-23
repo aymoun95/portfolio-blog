@@ -20,6 +20,7 @@ export type Project = {
   liveUrl: string;
   githubUrl?: string;
   featured: boolean;
+  order?: number;
 };
 
 export const ProjectCard = ({ project }: { project: Project }) => {
