@@ -2,6 +2,7 @@
   "title": "Moia",
   "subTitle": "Ride-pooling and autonomous mobility service for sustainable cities",
   "description": "Moia is a ride-pooling service that offers shared electric and autonomous rides in cities. The platform connects riders heading in the same direction, making urban mobility more affordable, convenient, and sustainable.",
+
   "image": "/images/work/moia.png",
   "liveUrl": "https://www.moia.io/",
   "featured": true,
