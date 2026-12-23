@@ -47,9 +47,26 @@ export class GeminiService extends AIService {
     });
 
     const lastMessage = response.messages[response.messages.length - 1];
-    const output = lastMessage?.content || "";
+    return this.normalizeContent(lastMessage?.content);
+  }
 
-    return output as string;
+  private normalizeContent(content: unknown): string {
+    if (typeof content === "string") return content;
+    if (Array.isArray(content)) {
+      return content
+        .map((part) => {
+          if (typeof part === "string") return part;
+          if (part && typeof part === "object" && "text" in part) {
+            const text = (part as { text?: unknown }).text;
+            return typeof text === "string" ? text : "";
+          }
+          return "";
+        })
+        .join("")
+        .trim();
+    }
+    if (content == null) return "";
+    return String(content);
   }
 
   async embedText(text: string): Promise<number[]> {

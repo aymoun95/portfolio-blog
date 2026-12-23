@@ -41,7 +41,7 @@ export async function POST(req: Request) {
     service.setEmbeddingModel(embeddingModel);
 
     const questionEmbedding = await service.embedText(message);
-    const results = searchSimilar(questionEmbedding, 3);
+    const results = searchSimilar(questionEmbedding, 8);
     const context = results.map((r) => r.text);
 
     const answer = await service.generateText(systemPrompt, context, message);

@@ -1,4 +1,4 @@
-import { PDFLoader } from "@langchain/community/document_loaders/fs/pdf";
+import { Document } from "@langchain/core/documents";
 import { RecursiveCharacterTextSplitter } from "@langchain/textsplitters";
 import * as dotenv from "dotenv";
 import * as fs from "fs";
@@ -9,12 +9,12 @@ import { createAIService } from "../lib/services/factory";
 dotenv.config({ path: ".env.local" });
 
 async function main() {
-  const pdfPath = path.join(process.cwd(), "data", "knowledge.pdf");
+  const sourcePath = path.join(process.cwd(), "data", "knowledge.md");
   const outputPath = path.join(process.cwd(), "public", "vectors.json");
 
-  if (!fs.existsSync(pdfPath)) {
-    console.error(`❌ PDF not found at ${pdfPath}`);
-    console.error("   Place your PDF at data/knowledge.pdf and try again.");
+  if (!fs.existsSync(sourcePath)) {
+    console.error(`❌ Knowledge source not found at ${sourcePath}`);
+    console.error("   Place your markdown at data/knowledge.md and try again.");
     process.exit(1);
   }
 
@@ -31,11 +31,16 @@ async function main() {
     process.exit(1);
   }
 
-  console.log("🚀 Loading PDF...");
+  console.log("🚀 Loading markdown knowledge source...");
 
-  const loader = new PDFLoader(pdfPath);
-  const docs = await loader.load();
-  console.log(`   Loaded ${docs.length} page(s)`);
+  const content = fs.readFileSync(sourcePath, "utf-8");
+  const docs = [
+    new Document({
+      pageContent: content,
+      metadata: { source: "knowledge.md" },
+    }),
+  ];
+  console.log(`   Loaded ${sourcePath}`);
 
   console.log("✂️  Chunking text...");
 
@@ -48,7 +53,6 @@ async function main() {
   console.log(`   Created ${chunks.length} chunks`);
 
   const texts = chunks.map((c) => c.pageContent);
-  const metadatas = chunks.map((c) => c.metadata);
 
   console.log(`🔮 Embedding ${texts.length} chunks with ${embeddingModel}...`);
   const service = createAIService(provider);
@@ -60,9 +64,6 @@ async function main() {
     text,
     embedding: embeddings[i],
     metadata: {
-      page: metadatas[i]?.pdf?.totalPages
-        ? (metadatas[i]?.loc?.pageNumber as number)
-        : undefined,
       chunkIndex: i,
     },
   }));

@@ -1,8 +1,60 @@
 import { cn } from "@/lib/utils";
+import { Fragment, type ReactNode } from "react";
 
 interface ChatMessageProps {
   role: "user" | "assistant";
   content: string;
+}
+
+function renderInline(text: string): ReactNode {
+  const parts = text.split(/(\*\*[^*]+\*\*)/g);
+  return parts.map((part, i) => {
+    if (part.startsWith("**") && part.endsWith("**")) {
+      return <strong key={i}>{part.slice(2, -2)}</strong>;
+    }
+    return <Fragment key={i}>{part}</Fragment>;
+  });
+}
+
+function renderContent(content: string): ReactNode {
+  const lines = content.split("\n");
+  const blocks: ReactNode[] = [];
+  let bulletItems: string[] = [];
+
+  const flushBullets = () => {
+    if (bulletItems.length) {
+      blocks.push(
+        <ul
+          key={`ul-${blocks.length}`}
+          className="my-2 list-disc space-y-1.5 pl-5"
+        >
+          {bulletItems.map((item, i) => (
+            <li key={i}>{renderInline(item)}</li>
+          ))}
+        </ul>,
+      );
+      bulletItems = [];
+    }
+  };
+
+  for (const line of lines) {
+    const bullet = line.match(/^\s*[*•-]\s+(.*)$/);
+    if (bullet) {
+      bulletItems.push(bullet[1]);
+    } else {
+      flushBullets();
+      if (line.trim()) {
+        blocks.push(
+          <p key={`p-${blocks.length}`} className="whitespace-pre-wrap">
+            {renderInline(line)}
+          </p>,
+        );
+      }
+    }
+  }
+  flushBullets();
+
+  return <div className="space-y-2">{blocks}</div>;
 }
 
 export function ChatMessage({ role, content }: ChatMessageProps) {
@@ -34,7 +86,7 @@ export function ChatMessage({ role, content }: ChatMessageProps) {
               : "bg-muted/60 backdrop-blur-sm border border-border/40 text-foreground shadow-sm",
           )}
         >
-          {content}
+          {isUser ? content : renderContent(content)}
         </div>
       </div>
     </div>
