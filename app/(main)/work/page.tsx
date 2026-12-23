@@ -26,9 +26,12 @@ export const metadata: Metadata = {
 
 const Work = async () => {
   const projects = await getAllFiles<Project>("projects");
+  const sortedProjects = projects.sort(
+    (a, b) => (a.order ?? Number.MAX_SAFE_INTEGER) - (b.order ?? Number.MAX_SAFE_INTEGER),
+  );
 
-  const featuredProjects = projects.filter((project) => project.featured);
-  const otherProjects = projects.filter((project) => !project.featured);
+  const featuredProjects = sortedProjects.filter((project) => project.featured);
+  const otherProjects = sortedProjects.filter((project) => !project.featured);
 
   return (
     <div className="min-h-screen bg-background">

@@ -5,6 +5,7 @@
   "image": "/images/work/informme.png",
   "liveUrl": "https://home.informme.info/",
   "featured": false,
+  "order": 1,
   "technologies": [
     "vue.js",
     "nuxt.js",

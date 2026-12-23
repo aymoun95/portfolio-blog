@@ -5,6 +5,7 @@
   "image": "/images/work/welango.png",
   "liveUrl": "https://www.instagram.com/welangoapp/",
   "featured": false,
+  "order": 5,
   "technologies": [
     "react",
     "react-native",

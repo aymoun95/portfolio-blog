@@ -1,0 +1,24 @@
+{
+  "title": "MOIA",
+  "subTitle": "Ride-pooling and autonomous mobility service for sustainable cities",
+  "description": "MOIA is a ride-pooling service that offers shared electric and autonomous rides in cities. The platform connects riders heading in the same direction, making urban mobility more affordable, convenient, and sustainable.",
+  "image": "/images/work/moia.png",
+  "liveUrl": "https://www.moia.io/",
+  "featured": true,
+  "order": 1,
+  "technologies": [
+    "node.js",
+    "typescript",
+    "apollo-federation",
+    "react",
+    "storybook",
+    "s3",
+    "lambda",
+    "sqs",
+    "sns",
+    "aurora-dsql",
+    "dynamodb",
+    "dynamodb-streams",
+    "protobuf"
+  ]
+}

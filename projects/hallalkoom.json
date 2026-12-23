@@ -5,6 +5,7 @@
   "image": "/images/work/halalkoom.png",
   "liveUrl": "https://www.facebook.com/halalkoom/",
   "featured": false,
+  "order": 6,
   "technologies": [
     "react",
     "react-native",
